@@ -1,0 +1,4 @@
+    869 NoButton
+     98 Left
+     31 Scroll
+      2 Right

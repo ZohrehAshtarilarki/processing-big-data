@@ -1,0 +1,61 @@
+# Part A1 - Globbing warm-up
+
+$ touch notes.txt note1.txt noteA.md .bashrc fake.tsv
+
+$ ls note?.txt
+note1.txt
+notes.txt
+
+Explanation:
+? matches exactly one character after "note".
+
+# Part A2 - find by name/size/time (counts)
+
+$ find . -type f -name "*.tsv"
+./fake.tsv
+
+$ find . -size +1M
+$ find . -size +500k
+
+$ find . -mtime -1
+.
+./find_report.txt
+./noteA.md
+./notes.txt
+./hw04_history.txt
+./hw04_run.sh
+./fake.tsv
+./note1.txt
+./.bashrc
+
+$ find . -type f -name "*.tsv" | wc -l
+1
+
+$ find . -size +1M | wc -l
+0
+
+$ find . -size +500k | wc -l
+0
+
+$ find . -mtime -1 | wc -l
+9
+
+# Part A3 - -exec vs xargs
+
+$ unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -1000 > logs/a.log
+$ unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -1000 > logs/b.log
+$ unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -1000 > logs/c.log
+
+$ find logs -name "*.log" -exec wc -l {} \;
+1000 logs/c.log
+1000 logs/b.log
+1000 logs/a.log
+
+$ find logs -name "*.log" | xargs wc -l
+   1000 logs/c.log
+   1000 logs/b.log
+   1000 logs/a.log
+   3000 total
+
+
+

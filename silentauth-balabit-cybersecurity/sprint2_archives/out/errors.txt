@@ -1,0 +1,50 @@
++ TEAM_NAME=team01_sec3
++ DATASET_FILE=global_testing_data.csv
++ OUT=out
++ BASE=/mnt/scratch/CS131_jelenag/projects/team01_sec3
++ GLOBAL_DATASET=/mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/global_testing_data.csv
++ SAMPLE_FILE=/mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ OUT=/mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out
++ mkdir -p /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples
++ echo 'Creating 1k sample with header...'
++ head -n 1 /mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/global_testing_data.csv
++ tail -n +2 /mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/global_testing_data.csv
++ shuf -n 1000
++ echo 'Sample written to: /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv'
++ echo 'Running grep -i (case-insensitive) search...'
++ grep -i move /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ echo 'outputs to /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out/grep_case_insensitive.txt'
++ echo 'Running grep -v (inverse match) search...'
++ grep -v NoButton /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ echo 'outputs to /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out/grep_inverse_match.txt'
++ echo 'Creating Skinny Table from sample data'
++ tail -n +2 /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ cut -d, -f7,4,5
++ sort -u
++ tee /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out/skinny_table.csv
++ echo 'outputs to out/skinnytable.csv'
++ echo 'Creating Top 10 users by Event Count from sample data'
++ tail -n +2 /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ cut -d, -f7
++ sort
++ uniq -c
++ sort -nr
++ head -n10
++ tee /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out/top_10_users.txt
++ echo 'outputs to out/top_10_users.txt'
++ echo 'Creating Frequency of button from sample data'
++ tail -n +2 /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ cut -f3 -d,
++ sort
++ uniq -c
++ sort -nr
++ tee /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out/freq_button.txt
++ echo 'outputs to out/freq_button.txt'
++ echo 'Creating Frequency of state from sample data'
++ tail -n +2 /mnt/scratch/CS131_jelenag/projects/team01_sec3/data/samples/sample_1k.csv
++ cut -f4 -d,
++ sort
++ uniq -c
++ sort -nr
++ tee /mnt/scratch/CS131_jelenag/projects/team01_sec3/silentauth-balabit-cybersecurity/out/freq_state.txt
++ echo 'outputs to out/freq_state.txt'

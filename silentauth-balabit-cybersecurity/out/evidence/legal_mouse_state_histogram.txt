@@ -1,0 +1,6 @@
+Move	552685
+Released	23280
+Pressed	23279
+Drag	20911
+Down	13608
+Up	12068

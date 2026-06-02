@@ -1,0 +1,2 @@
+Legal sessions:   370, avg duration: 397.1661s
+Illegal sessions: 363, avg duration: 620.0040s

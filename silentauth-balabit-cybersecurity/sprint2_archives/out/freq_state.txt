@@ -1,0 +1,6 @@
+    833 Move
+     52 Released
+     48 Pressed
+     36 Drag
+     20 Down
+     11 Up

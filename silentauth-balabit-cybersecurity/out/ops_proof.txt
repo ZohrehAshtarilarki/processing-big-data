@@ -1,0 +1,34 @@
+Command used to run script in background:
+./scripts/run_sprint3.sh /mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/labeled_global_testing_data.csv , &
+
+job and pid: 
+[2] 1708526
+
+Command to monitor:
+ps -f -u minht | grep "sprint3"
+
+Command output:
+
+minht    1708526 1660066  0 16:56 pts/164  00:00:00 bash ./scripts/run_sprint3.sh /mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/labeled_global_testing_data.csv ,
+minht    1708528 1708526  0 16:56 pts/164  00:00:00 bash ./scripts/run_sprint3.sh /mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/labeled_global_testing_data.csv ,
+minht    1708529 1708526  0 16:56 pts/164  00:00:00 bash ./scripts/run_sprint3.sh /mnt/scratch/CS131_jelenag/projects/team01_sec3/datasets/mouse_dynamics_challenge/global_datasets/labeled_global_testing_data.csv ,
+minht    1708530 1708528  0 16:56 pts/164  00:00:00 tee -a out/run_sprint3.log
+minht    1709369 1699695  0 16:57 pts/170  00:00:00 grep --color=auto sprint3
+
+Command used to show update logs:
+tail out/run_sprint3.log
+
+Command output:
+Legal sessions:   370, avg duration: 397.1661s
+Illegal sessions: 363, avg duration: 620.0040s
+There is a statistically significant difference in average session lengths
+Wrote out/evidence/session_duration_cohort.txt
+
+Generating trust_check_report.txt
+Wrote out/evidence/trust_check_report.txt
+
+Generating assumption_test_value_domains.txt
+Wrote out/evidence/assumption_test_value_domains.txt
+
+
+The log output matches the expected output of the script, confirming the background job executed successfully and wrote to the log file.

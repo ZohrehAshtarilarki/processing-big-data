@@ -1,0 +1,6 @@
+Move	315231
+Pressed	23676
+Released	23674
+Drag	16553
+Down	6016
+Up	2840

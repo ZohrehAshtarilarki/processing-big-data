@@ -1,0 +1,47 @@
+# Part E - Permissions demo (no sudo)
+
+# Create share/ and set mode 770
+$ mkdir share
+$ chmod 770 share
+$ ls -ld share
+drwxrwx--- 2 zohreha jelenag 4096 Feb 28 03:16 share
+
+Explanation: 
+770 means:Owner: rwx (read, write, execute)
+Group: rwx (same access)
+Others: --- (no access)
+
+# Create two files and a subdirectory
+$ touch share/file1.txt
+$ touch share/file2.txt
+$ mkdir share/subdir
+$ ls -l share
+total 4
+-rw-r--r-- 1 zohreha jelenag    0 Feb 28 03:18 file1.txt
+-rw-r--r-- 1 zohreha jelenag    0 Feb 28 03:18 file2.txt
+drwxr-xr-x 2 zohreha jelenag 4096 Feb 28 03:19 subdir
+
+# Apply recursive permissions
+$ chmod -R 770 share
+$ ls -l share
+total 4
+-rwxrwx--- 1 zohreha jelenag    0 Feb 28 03:18 file1.txt
+-rwxrwx--- 1 zohreha jelenag    0 Feb 28 03:18 file2.txt
+drwxrwx--- 2 zohreha jelenag 4096 Feb 28 03:19 subdir
+
+Explanation: Execute (x) on a directory means permission to enter (cd) and access files inside.
+
+# Create hard link and symbolic link
+$ cd share
+$ ln file1.txt file1_hardlink.txt
+$ ln -s file1.txt file1_symlink.txt
+$ ls -li
+total 4
+57803775 -rwxrwx--- 2 zohreha jelenag    0 Feb 28 03:18 file1_hardlink.txt
+57803778 lrwxrwxrwx 1 zohreha jelenag    9 Feb 28 03:22 file1_symlink.txt -> file1.txt
+57803775 -rwxrwx--- 2 zohreha jelenag    0 Feb 28 03:18 file1.txt
+57803776 -rwxrwx--- 1 zohreha jelenag    0 Feb 28 03:18 file2.txt
+57803777 drwxrwx--- 2 zohreha jelenag 4096 Feb 28 03:19 subdir
+
+Explanation: Hard links share the same inode, survive deletion; another filename that points to the same inode. Both names are equal - if you delete one, the other still works, because the inode stays alive as long as one link exists. Symbolic links have diﬀerent inode, breaks if target file is removed. A symbolic link is like a shortcut - it’s a separate inode that stores a path pointing to another file. If the target file is deleted, the symlink becomes broken.
+

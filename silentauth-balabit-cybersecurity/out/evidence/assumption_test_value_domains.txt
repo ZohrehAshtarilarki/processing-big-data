@@ -1,0 +1,22 @@
+Assumption Test: Value Domains
+Dataset scope: labeled_global_testing_data.csv
+
+Rows scanned: 1033821
+Malformed rows skipped: 0
+
+Distinct button values: 5
+Button frequencies:
+905380	NoButton
+93125	Left
+34532	Scroll
+782	Right
+2	Middle
+
+Distinct state values: 6
+State frequencies:
+867916	Move
+46955	Pressed
+46954	Released
+37464	Drag
+19624	Down
+14908	Up

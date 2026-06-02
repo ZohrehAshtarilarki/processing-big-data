@@ -1,0 +1,54 @@
+# Part C - Pipelines (cut | sort | uniq -c | sort -nr | tee)
+
+# Part C1
+$ tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f8 | sort | uniq -c | sort -nr | tee out/hist_star_1k.txt
+
+    629 5
+    172 4
+     90 3
+     61 1
+     48 2
+
+# Part C2
+$ tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -d $'\t' -f5,6 | sort -t $'\t' -k1,1 -u > pid_title.tsv
+$ join -t $'\t' -1 1 -2 1 <(tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -d $'\t' -f5 | sort | uniq -c | sort -nr | tr -s ' ' | cut -d' ' -f3,2 | tr ' ' '\t' |  sort -t $'\t' -k1,1) pid_title.tsv | sort -t $'\t' -k2,2nr | head -n 10
+$ head pid_title.tsv
+
+100047036	The Hobbit: The Battle of The Five Armies
+100512538	Bloons TD 5
+100836106	EPIC Battle for Moonhaven
+101257542	Mamma Mia! The Movie - Gimme! Gimme! Gimme! DVD Gift Set Version
+103421565	FlashForward: The Complete Series
+104360987	Orange Is the New Black: My Year in a Women's Prison
+106104316	Juno: Music From the Motion Picture
+1068193	Shakira.
+10707045	Citizen Kane (70th Anniversary)
+109585138	NoteCalendar
+
+# Part C3
+$ tail -n +2 amazon_reviews_1k_random_hw4.tsv | head -n 500 | cut -f4 | sort -u > pid_first.txt
+$ tail -n +2 amazon_reviews_1k_random_hw4.tsv | tail -n 500 | cut -f4 | sort -u > pid_second.txt
+$ comm -23 pid_first.txt pid_second.txt | wc -l
+386
+
+$ comm -13 pid_first.txt pid_second.txt | wc -l
+375
+
+$ comm -12 pid_first.txt pid_second.txt | wc -l
+70
+
+
+
+# Part F: Quick I/O Sanity Checks
+#  > vs >> Demo
+A > file.txt     # overwrites file.txt
+B >> file.txt    # appends to file.txt
+
+#  2> vs &> Example
+ls missing_file 2> errors.txt   # redirect stderr only
+ls missing_file &> all.txt      # redirect stdout and stderr
+2> captures only error messages, while &> captures both normal output and errors.
+
+# tee example
+'a b c' | tee saved.txt | wc -w
+tee writes output to a file while still passing it through the pipeline.

@@ -1,0 +1,10 @@
+check	non-null_and_non-negative
+total_rows	1033821
+x_null	0
+x_negative	0
+y_null	0
+y_negative	0
+record_timestamp_null	0
+record_timestamp_negative	0
+client_timestamp_null	0
+client_timestamp_negative	0

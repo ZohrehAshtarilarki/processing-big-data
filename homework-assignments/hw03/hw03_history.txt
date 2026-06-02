@@ -1,0 +1,24 @@
+  654  (head -n 1 /mnt/scratch/CS131_jelenag/amazon_reviews_full.tsv && grep -iE 'murder|mystery|detective|crime|thriller|twist|spoiler|plot' /mnt/scratch/CS131_jelenag/amazon_reviews_full.tsv | tail -n +2 | shuf | head -n 10000) > /mnt/scratch/CS131_jelenag/students/zohreha//hw03/amazon_reviews_10k_mystery.tsv
+  655  echo "Note: The first line of the file is the header." > /mnt/scratch/CS131_jelenag/students/zohreha/hw03/counts.txt
+  660  wc -l < /mnt/scratch/CS131_jelenag/students/zohreha/hw03/amazon_reviews_10k_mystery.tsv >> /mnt/scratch/CS131_jelenag/students/zohreha/hw03/counts.txt
+  661  tail -n+2 /mnt/scratch/CS131_jelenag/students/zohreha/hw03/amazon_reviews_10k_mystery.tsv | wc -l >> /mnt/scratch/CS131_jelenag/students/zohreha/hw03/counts.txt
+  662  tail -n +2 /mnt/scratch/CS131_jelenag/students/zohreha/hw03/amazon_reviews_10k_mystery.tsv | cut -f8 | sort | uniq -c | sort -nr > /mnt/scratch/CS131_jelenag/students/zohreha/hw03/hist_star_rating.txt
+  663  tail -n +2 /mnt/scratch/CS131_jelenag/students/zohreha/hw03/amazon_reviews_10k_mystery.tsv | cut -f2 | sort | uniq -c | sort -nr | head -n 10 > /mnt/scratch/CS131_jelenag/students/zohreha/hw03/top_customers.txt
+  664  tail -n +2 /mnt/scratch/CS131_jelenag/students/zohreha/hw03/amazon_reviews_10k_mystery.tsv | cut -f4,6 | sort | uniq -c | sort -nr | head -n 10 > /mnt/scratch/CS131_jelenag/students/zohreha/hw03/top_products.txt
+  670  tail -n +2 /mnt/scratch/CS131_jelenag/students/zohreha/hw03/amazon_reviews_10k_mystery.tsv | cut -f7 | sort | uniq -c | sort -nr > /mnt/scratch/CS131_jelenag/students/zohreha/hw03/hist_categories.txt
+  671  cd /mnt/scratch/CS131_jelenag/students/zohreha/hw03
+  672  vi README.md
+  673  cat hist_star_rating.txt
+  674  cat top_customers.txt
+  675  cat top_products.txt
+  676  cat hist_categories.txt
+  677  exit
+  678  cd /mnt/scratch/CS131_jelenag/students/zohreha/hw03
+  679  ls
+  680  vi README.md
+  681  ls
+  682  cat README.md
+  683  history > hw03_history.txt
+  684  ls
+  685  cat hw03_history.txt
+  686  vi hw03_history.txt

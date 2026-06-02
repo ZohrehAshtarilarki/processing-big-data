@@ -1,0 +1,29 @@
+# Task 4 - Button Hold Duration Analysis
+echo "Task 4: Button hold duration analysis..." | tee -a logs/run.log
+
+awk -F'\t' -f scripts/task4_hold_duration.awk out/cleaned_dataset.tsv
+
+echo "Task 4 done" | tee -a logs/run.log
+
+
+# Task 5 - Mouse State Distribution
+echo "Task 5: Mouse state distribution..." | tee -a logs/run.log
+
+awk -F'\t' -f scripts/task5_state_distribution.awk out/cleaned_dataset.tsv
+
+# sort by count descending, keep header + summary
+head -1 out/state_distribution.tsv > out/state_distribution_sorted.tsv
+
+grep -v '^$' out/state_distribution.tsv \
+  | grep -v '^#' \
+  | tail -n +2 \
+  | sort -t$'\t' -k2,2nr >> out/state_distribution_sorted.tsv
+
+echo "" >> out/state_distribution_sorted.tsv
+
+grep '^##\|^total_events\|^percentage_sum' out/state_distribution.tsv \
+  >> out/state_distribution_sorted.tsv
+
+mv out/state_distribution_sorted.tsv out/state_distribution.tsv
+
+echo "Task 5 done" | tee -a logs/run.log

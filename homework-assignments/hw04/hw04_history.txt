@@ -1,0 +1,209 @@
+cd zohreh_ashtarilarki_HW_repo
+ls
+cd hw04
+ls
+vi hw04_run.sh
+cd  zohreh_ashtarilarki_HW_repo
+ls
+cd hw04
+ls
+vi hw04_run.sh
+cd zohreh_ashtarilarki_HW_repo
+ls
+cd hw0
+cd hw03
+ls
+cd ..
+mkdir hw04/
+ls
+cd hw04/
+ls
+history > hw04_history.txt
+touch notes.txt note1.txt noteA.md .bashrc fake.tsv
+ls
+ls note?.txt
+vi find_report.txt
+find . -type f -name "*.tsv"
+find . -size +1M
+find . -size +500k
+find . mtime -1
+find . -mtime -1
+find . -type f -name "*.tsv" | wc -l
+find . -size +1M | wc -l
+find . -size +500k | wc -l
+find . -mtime -1 | wc -l
+vi find_report.txt
+mkdir logs
+ls
+unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -1000 > logs/a.log
+unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -1000 > logs/b.log
+unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -1000 > logs/c.log
+find logs -name "*.log" -exec wc -l {} \;
+find logs -name "*.log" | xargs wc -l
+ls
+vi find_report.txt
+vi regex_report.txt
+vi find_report.txt
+vi regex_report.txt
+vi find_report.txt
+vi regex_report.txt
+(unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | head -n 1 && unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | tail -n +2 | shuf -n 1000) > amazon_reviews_1k_random_hw4.tsv
+ls
+grep -Eic 'great(est)?' amazon_reviews_1k_random_hw4.tsv
+cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -E '^[A-Z]'
+cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -E '^[A-Z]' | head
+ls
+cat amazon_reviews_1k_random_hw4.tsv
+cat amazon_reviews_1k_random_hw4.tsv | less
+cat amazon_reviews_1k_random_hw4.tsv | head -n 1
+grep -Eic 'great(est)?' amazon_reviews_1k_random_hw4.tsv
+cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -E '^[A-Z]' | head
+cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -Ec '[0-9]$'
+grep -iv 'return' amazon_reviews_1k_random_hw4.tsv | head
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -iv 'return'
+grep -Eic 'great(est)?' amazon_reviews_1k_random_hw4.tsv
+cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -E '^[A-Z]' | head
+cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -Ec '[0-9]$'
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -iv 'return' | head
+vi regex_report.txt
+touch pipelines_report.txt
+ls
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f8 | sort | uniq -c | sort -nr | head
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f8 | sort | uniq -c | sort -nr
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f8 | sort | uniq -c | sort -nr | tee out/hist_star_1k.txt
+mkdir out
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f8 | sort | uniq -c | sort -nr | tee out/hist_star_1k.txt
+cd out
+ls
+cat hist_star_1k.txt
+vi pipelines_report.txt
+join -t $'\t' -1 1 -2 1 < (tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | tr -s ' ' | \
+cd ..
+join -t $'\t' -1 1 -2 1 < (tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | tr -s ' ' | \
+
+join -t $'\t' -1 1 -2 1 < (tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | tr -s ' ' | cut -d' ' -f3,2 | tr ' ' '\t' | sort -t $'\t' -k1,1) < (tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4,6 | sort -t $'\t' -k1,1 | uniq) | sort -t $'\t' -k2,2nr | head -n 10
+join -t $'\t' -1 1 -2 1   <(tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | tr -s ' ' | cut -d' ' -f3,2 | tr ' ' '\t' | sort -t $'\t' -k1,1)   <(tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4,6 | sort -t $'\t' -k1,1 | uniq) join -t $'\t' -1 1 -2 1 < (tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | tr -s ' ' | cut -d' ' -f3,2 | tr ' ' '\t' | sort -t $'\t' -k1,1) < (tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4,6 | sort -t $'\t' -k1,1 | uniq) | sort -t $'\t' -k2,2nr | head -n 10
+join -t $'\t' -1 1 -2 1 <(tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | tr -s ' ' | cut -d' ' -f3,2 | tr ' ' '\t' | sort -t $'\t' -k1,1) <(tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4,6 | sort -t $'\t' -k1,1 | uniq) | sort -t $'\t' -k2,2nr | head -n 10
+cut -f4 amazon_reviews_1k_random_hw4.tsv | grep -n ' ' | head
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | head -n 10
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f5 | sort | uniq -c | sort -nr | head -n 10
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -d $'\t' -f5,6 | sort -t $'\t' -k1,1 -u > pid_title.tsv
+cat pid_title.tsv
+join -t $'\t' -1 1 -2 1 <(tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -d $'\t' -f5 | sort | uniq -c | sort -nr | tr -s ' ' | cut -d' ' -f3,2 | tr ' ' '\t' |  sort -t $'\t' -k1,1) pid_title.tsv | sort -t $'\t' -k2,2nr | head -n 10
+head pid_title.tsv
+cat pid_title.tsv
+head pid_title.tsv
+ls
+vi pipelines_report.txt
+vi regex_report.txt
+vi find_report.txt
+vi pipelines_report.txt
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f8 | sort | uniq -c | sort -nr | tee out/hist_star_1k.txt
+vi pipelines_report.txt
+tail -n +2 amazon_reviews_10k_random_hw4.tsv | head -n 500 | cut -f4 | sort -u > pid_first.txt
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | head -n 500 | cut -f4 | sort -u > pid_first.txt
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | tail -n 500 | cut -f4 | sort -u > pid_second.txt
+cat pid_first.txt | wc -l
+cat pid_second.txt | wc -l
+head pid_first.txt
+comm -23 pid_first.txt pid_second.txt | wc -l
+comm -13 pid_first.txt pid_second.txt | wc -l
+comm -12 pid_first.txt pid_second.txt | wc -l
+vi pipelines_report.txt
+ls
+vi find_report.txt
+cat find_report.txt
+ls
+cat regex_report.txt
+vi regex_report.txt
+mkdir -p ids/CUSTOMERS ids/PRODUCTS
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f2 | sort | uniq -c | sort -nr | head -n 3 | tr -s ' ' | cut -d' ' -f3 > out/top3_customers.txt
+cd out/top3_customers.txt
+cd out
+ls
+cat top3_customers.txt
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | head -n 3 | tr -s ' ' | cut -d' ' -f3 > out/top3_customers.txt
+cd ..
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | head -n 3 | tr -s ' ' | cut -d' ' -f3 > out/top3_customers.txt
+cd out
+ls
+cat top3_customers.txt
+cd ..
+ls
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f2 | sort | uniq -c | sort -nr | head -n 3 | tr -s ' ' | cut -d' ' -f3 > out/top3_customers.txt
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | cut -f4 | sort | uniq -c | sort -nr | head -n 3 | tr -s ' ' | cut -d' ' -f3 > out/top3_products.txt
+cat out/top3_customers.txt
+cat top3_products.txt
+cat out/top3_products.txt
+CID1=$(sed -n '1p' out/top3_customers.txt)
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$CID1"$'\t' | cut -f8 > "ids/CUSTOMERS/${CID1}.txt"
+cat out/top3_customers.txt
+CID1=$(head -n 1 out/top3_customers.txt)
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$CID1"$'\t' | cut -f8 > "ids/CUSTOMERS/${CID1}.txt"
+CID2=$(head -n 2 out/top3_customers.txt | tail -n 1)
+tail -n +2 amazon_reviews_10k_random_hw4.tsv | grep -F $'\t'"$CID2"$'\t' | cut -f8 > "ids/CUSTOMERS/${CID2}.txt"
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$CID2"$'\t' | cut -f8 > "ids/CUSTOMERS/${CID2}.txt"
+CID3=$(head -n 3 out/top3_customers.txt | tail -n 1)
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$CID3"$'\t' | cut -f8 > "ids/CUSTOMERS/${CID3}.txt"
+ls ids/CUSTOMERS
+head ids/CUSTOMERS/*.txt
+cat ids/CUSTOMERS/*.txt
+PID1=$(head -n 1 out/top3_products.txt)
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$PID1"$'\t' | cut -f8 > "ids/PRODUCTS/${PID1}.txt"
+PID2=$(head -n 2 out/top3_products.txt | tail -n 1)
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$PID2"$'\t' | cut -f8 > "ids/PRODUCTS/${PID2}.txt"
+PID3=$(head -n 3 out/top3_products.txt | tail -n 1)
+tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -F $'\t'"$PID2"$'\t' | cut -f8 > "ids/PRODUCTS/${PID3}.txt"
+cat ids/PRODUCTS/*.txt
+sort -n "ids/CUSTOMERS/${CID1}.txt" | uniq -c
+sort -n "ids/PRODUCTS/${PID1}.txt" | uniq -c
+ls
+mkdir perm_demo.txt
+ls
+rmdir -f perm_demo.txt
+rmdir perm_demo.txt
+ls
+touch perm_demo.txt
+ls
+mkdir share
+chmod 770 share
+ls -ld share
+touch share/file1.txt
+touch share/file2.txt
+mkdir share/subdir
+ls -l share
+chomd -R 770 share
+chmod -R 770 share
+ls -l share
+cd share
+ln file1.txt file1_hardlink.txt
+ln -s file1.txt file1_symlink.txt
+ls -li
+cd ..
+ls
+vi  perm_demo.txt
+cat  perm_demo.txt
+ls
+cat  pipelines_report.txt
+echo "overwrite vs append" >> pipelines_report.txt
+cat pipelines_report.txt
+ls
+vi pipelines_report.txt
+echo "" >> pipelines_report.txt
+echo "# Part F: Quick I/O Sanity Checks" >> pipelines_report.txt
+echo "=== > vs >> Demo ===" >> pipelines_report.txt
+vi pipelines_report.txt
+echo "A > file.txt     # overwrites file.txt" >> pipelines_report.txt
+echo "B >> file.txt    # appends to file.txt" >> pipelines_report.txt
+cat pipelines_report.txt
+q!
+echo "=== 2> vs &> Example ===" >> pipelines_report.txt
+echo "ls missing_file 2> errors.txt   # redirect stderr only" >> pipelines_report.txt
+echo "ls missing_file &> all.txt      # redirect stdout and stderr" >> pipelines_report.txt
+echo "2> captures only error messages, while &> captures both normal output and errors." >> pipelines_report.txt
+vi pipelines_report.txt
+echo "# tee example" >> pipelines_report.txt
+echo "'a b c' | tee saved.txt | wc -w" >> pipelines_report.txt
+echo "tee writes output to a file while still passing it through the pipeline." >> pipelines_report.txt
+vi pipelines_report.txt
+exit

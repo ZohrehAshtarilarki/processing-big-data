@@ -1,0 +1,43 @@
+# Part B - Regex Filters with grep
+$ (unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip| head -n1 && unzip -p /mnt/scratch/CS131_jelenag/amazon_reviews_multilingual_US_v1_00.tsv.zip | tail -n +2 | shuf -n 1000) > amazon_reviews_10k_random_hw4.tsv
+
+$ grep -Eic 'great(est)?' amazon_reviews_1k_random_hw4.tsv
+284
+
+$ cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -E '^[A-Z]' | head
+The Secret Society® - Hidden Mystery
+The Power of Habit: Why We Do What We Do in Life and Business
+Outliers: The Story of Success
+Undisputed Truth
+Five Nights at Freddy's 3
+The Artist (+ UltraViolet Digital Copy)
+The New Oxford American Dictionary
+A Game of Thrones (A Song of Ice and Fire, Book 1)
+Gone Girl: A Novel
+The Secret Life of Walter Mitty
+
+# Explanation:
+
+cut -f6 isolates product title column
+
+^ anchors the pattern to the start of the title
+
+[A-Z] ensures first character is uppercase
+
+
+$ cut -f6 amazon_reviews_1k_random_hw4.tsv | grep -Ec '[0-9]$'
+77
+
+$ tail -n +2 amazon_reviews_1k_random_hw4.tsv | grep -iv 'return' | head
+
+US	6741135	R3T2JCGCHNODZR	B00E8KLWB4	488246640	The Secret Society® - Hidden Mystery	Mobile_Apps	4	0	0	N	Y	time passer	I play usually at night and it really just keeps me occupied while everyones sleeping and im not tired yet.	2014-09-29
+US	14321680	R86ITYSTG8LKN	1400069289	136914857	The Power of Habit: Why We Do What We Do in Life and Business	Books	5	0	0N	Y	Very good read	This was a suggested read by my EVP and I found it very interesting.  In fact, I sat down and read it in a single day.  Anyone who is in sales or customer service will appreciate this book.	2013-03-01
+US	12165921	R23LUPTEBMKPTA	B002RI9PKO	853788468	Outliers: The Story of Success	Digital_Ebook_Purchase	5	0	1	N	YInsightful	Fascinating and insightful. Tends to cause you to want to reevaluate your own success or lack thereof. Advantage is most often gained without control of the source.	2013-06-03
+US	19546970	R112FXAW6O7R6D	B00BC254I8	827327026	Undisputed Truth	Digital_Ebook_Purchase	5	0	0	N	Y	It is.... The undisputed truth.	It is captivating, attention grabbing and undeniably one of the best books to read in a long time. Thank you!  Mr. Tyson.	2013-12-20
+US	14827714	R12NLONH3N7P1Q	B00UENHBAU	820419992	Five Nights at Freddy's 3	Mobile_Apps	5	0	0	N	Y	Look out	D: Who ever loves five nights at freddy's, check the Appstore on October 20. My friend says that's when fnaf 4. But sadly, it's the finally of fnaf.2015-06-13
+US	36117248	RVT2FF2243A2A	B00782O7IY	175872407	The Artist (+ UltraViolet Digital Copy)	Video DVD	5	1	1	N	Ywonderful book	wonderful book	2015-06-08
+US	6876223	R3JLEZQV9OS2AT	B003ODIZL6	388874255	The New Oxford American Dictionary	Digital_Ebook_Purchase	5	0	0	N	NAwesome	I think that this book was very helpful because I needed this lesson in grammar.<br />The only way to do it was very good at a series of articles about the same penis and it's enlargement	2012-12-26
+US	27602513	R1LG48L90FTWUO	B000QCS8TW	268067011	A Game of Thrones (A Song of Ice and Fire, Book 1)	Digital_Ebook_Purchase	4	45	N	Y	well written but a never ending saga, prepare for disappointment	I've got to get this off my chest. George R.R. Martin is a very good writer and an excellent plotsman BUT....this series takes FOREVER. And, just when you think that you've found some momentum (after 2000 pages!!!) you find out that the series isn't finished.<br /><br />Martin's plot develop is excellent and this series contains many sub-plots that could stand on their own. The problem is that there is never any resolution to any of the plot lines. It reminds me of the old TV series Twin Peaks that died under the weight of it's continually changing and evolving plot twists. It became so convoluted that viewers simply stopped caring and you got the sense the writers were just screwing with the audience with no true sense of purpose or direction.<br /><br />From the outset it's clear that one of Martin's obsessions is medieval heraldry. He devotes an inordinate number of words to vivid heraldic descriptions. Normally this wouldn't be a problem except for the fact that there are a HUGE number of characters and each earns a lengthy description. It's a bit self indulgent but at least he's consistent with it so that it becomes an accepted part of the landscape.<br /><br />The huge cast presents major challenges for the author as he tries to craft plot lines for them all. This series contains many well drawn and memorable characters that could stand alone in their own stories. But just when you begin to identify with a protagonist or antagonist he kills him/her off. It's baffling to me why an author might devote 500 to 1000 pages developing a character and them simply off them. At first, it comes as a major and unexpected plot twist. After the fifth time it's as if he's thumbing his nose at his audience.<br /><br />Here's where I think Martin has dropped the ball. Tolkien understood that you can create an entire otherworld but that it takes individual stand-alone stories to build that world brick-by-brick. Martin has created the world first and tried to tell a thousand stories that are all interconnected in some way (we are often left to guess how).<br /><br />In the final analysis, I enjoyed these books a lot. Ultimately, though, without resolution, there is no sense of satisfaction and the reader's commitment flags under the weight of this never ending saga.d in some way (we are often left to guess how).    In the final analysis, I enjoyed these books a lot. Ultimately, though, without resolution, there is no sense of satisfaction and the reader's commitment flags under the weight of this never ending saga.	2010-02-28
+US	24830963	R11UV16EA351XG	B006LSZECO	93816562	Gone Girl: A Novel	Digital_Ebook_Purchase	5	0	0	N	N	Outstanding suspense novel with exceptional character development	I read a lot of the one star reviews before writing this, just to find out what the negative viewpoints were. Many of these reviewers complained that the characters were unlikeable and the ending was dissatisfying. Both of these things are true, in my opinion, but this does not diminish the power of the novel--It was intentional, duh... You were MEANT to dislike the characters. The ending was MEANT to be disturbing. If that bothers you, then so be it. It is over your head.<br /><br />(There is, of course, the issue of the rapid in vitro fertilization near the end. Maybe it wouldn't have played out precisely that way in real life. As a scientist, I agree that this aspect of the plot was a little bit contrived. But what novel doesn't ask for at least a little bit of suspension of disbelief?)<br /><br />Frankly, I think Gone Girl is one of the best suspense novels I have read in a really, really long time. I am an avid reader of this genre, so I am surprised that I hadn't stumbled upon this earlier.  I heard about it from an Amazon review about \\"Girl on the Train\\", which I also highly recommend. I can only offer additional superlatives about Gone Girl: fantastic, spell-binding, slick, deliciously devilish, sick, frightening--but entertaining from start to end. Not a page wasted. I absolutely LOVED this book! I didn't want it to end.<br /><br />I would give it 10 stars if I could. I just don't see how Ms. Flynn could possibly top this exceptional, incredibly original novel. I sincerely hope that she can, though. If not, it will certainly stand out as a masterpiece, kind of like Thomas Harris'\\"The silence of the lambs.\\" Two very different tales/themes, but similar in stature I think. I am reluctant to view the motion picture because it couldn't possibly do justice to the novel, which is too complex and rich with detail to be accurately captured on the screen.<br /><br />Congratulations Ms. Flynn. You have written a masterpiece of a novel.	2015-02-21
+US	17882446	R3DJEDWHWBH5VI	B00HHE9H24	99066675	The Secret Life of Walter Mitty	Digital_Ebook_Purchase	5	0	0	N	YRenewed memories of an old treasure	added biography was nice. Re-reading the story after all these years was great. No way the film could do it justice.2014-05-14
+

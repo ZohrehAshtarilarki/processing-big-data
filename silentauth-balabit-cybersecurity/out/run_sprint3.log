@@ -1,0 +1,44 @@
+Generating legal_trend_slice_histogram.txt
+Wrote out/evidence/legal_trend_slice_histogram.txt
+
+Generating illegal_trend_slice_histogram.txt
+Wrote out/evidence/illegal_trend_slice_histogram.txt
+
+Computing trend_manhattan_distance.txt (Evidence A1)
+Trend Manhattan distance: 0.2644480202151024
+This metric does not have significant distribution divergence
+Wrote out/evidence/trend_manhattan_distance.txt
+
+Generating legal_mouse_button_histogram.txt
+Wrote out/evidence/legal_mouse_button_histogram.txt
+
+Generating illegal_mouse_button_histogram.txt
+Wrote out/evidence/illegal_mouse_button_histogram.txt
+
+Computing button_manhattan_distance.txt (Evidence A2.a)
+Button Manhattan distance: 0.0998952250328215
+This metric does not have significant distribution divergence
+Wrote out/evidence/button_manhattan_distance.txt
+
+Generating legal_mouse_state_histogram.txt
+Wrote out/evidence/legal_mouse_state_histogram.txt
+
+Generating illegal_mouse_state_histogram.txt
+Wrote out/evidence/illegal_mouse_state_histogram.txt
+
+Computing state_manhattan_distance.txt (Evidence A2.b)
+State Manhattan distance: 0.12046528732720946
+This metric does not have significant distribution divergence
+Wrote out/evidence/state_manhattan_distance.txt
+
+Generating Session Duration Cohort (Evidence A3)
+Legal sessions:   370, avg duration: 397.1661s
+Illegal sessions: 363, avg duration: 620.0040s
+There is a statistically significant difference in average session lengths
+Wrote out/evidence/session_duration_cohort.py
+
+Generating trust_check_report.txt
+Wrote out/evidence/trust_check_report.txt
+
+Generating assumption_test_value_domains.txt
+Wrote out/evidence/assumption_test_value_domains

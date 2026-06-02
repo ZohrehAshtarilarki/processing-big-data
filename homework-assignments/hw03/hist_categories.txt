@@ -1,0 +1,19 @@
+   2635 Digital_Ebook_Purchase
+   2083 Video DVD
+   1948 Books
+   1594 Digital_Video_Download
+   1253 Mobile_Apps
+    296 Music
+    146 Video
+     22 Digital_Music_Purchase
+      6 PC
+      3 Video Games
+      3 Tools
+      2 Outdoors
+      2 Electronics
+      2 Camera
+      1 Toys
+      1 Office Products
+      1 Musical Instruments
+      1 Home Entertainment
+      1 Baby

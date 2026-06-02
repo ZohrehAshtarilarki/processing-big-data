@@ -1,0 +1,5 @@
+NoButton	331784
+Left	46922
+Scroll	8856
+Right	426
+Middle	2
